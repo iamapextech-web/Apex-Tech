@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexTech Support & Consulting</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-light: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--bg-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      margin-left: 0.75rem;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Shared Section Styles */
+    section {
+      padding: 4.5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--bg-dark);
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Services Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--bg-dark);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* How It Works / Approach */
+    .band {
+      background: #e2e8f0;
+      max-width: 100%;
+    }
+
+    .band-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .step-number {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      background: var(--surface);
+      padding: 2.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-info h3 {
+      margin-bottom: 1rem;
+      color: var(--bg-dark);
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 0.75rem;
+      }
+      nav a {
+        margin-left: 1rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">Apex<span>Tech</span></div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Reliable Tech Support & Smart IT Consulting</h1>
+      <p>Fast remote troubleshooting, hardware diagnostics, and practical technology guidance for homes and small businesses—without the jargon.</p>
+      <a href="#contact" class="btn">Request Support</a>
+      <a href="#services" class="btn btn-outline">View Services</a>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-title">
+      <h2>What We Do</h2>
+      <p>Straightforward technical solutions tailored to keep your devices running smoothly and your workflow uninterrupted.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Hardware & Diagnostics</h3>
+        <p>Troubleshooting desktops, laptops, power supplies, RAM, and storage upgrades to pinpoint issues fast and extend the life of your gear.</p>
+      </div>
+      <div class="card">
+        <h3>Remote & On-Site Support</h3>
+        <p>Quick fixes for operating systems, software installations, network hiccups, and daily tech headaches—handled remotely or in person.</p>
+      </div>
+      <div class="card">
+        <h3>IT Consulting & Setup</h3>
+        <p>Practical advice on system migrations, data backups, device encryption, and choosing the right hardware or software for your budget.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="process" class="band">
+    <div class="band-inner">
+      <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Getting your tech sorted shouldn't be complicated.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-number">1</div>
+          <h3>Reach Out</h3>
+          <p>Tell us what’s going wrong or what you’re planning to set up via phone, WhatsApp, or the contact form below.</p>
+        </div>
+        <div class="card">
+          <div class="step-number">2</div>
+          <h3>Diagnose & Quote</h3>
+          <p>We assess the issue clearly, explain your options in plain English, and give you an upfront estimate before any work begins.</p>
+        </div>
+        <div class="card">
+          <div class="step-number">3</div>
+          <h3>Resolve & Support</h3>
+          <p>We fix the problem, test everything thoroughly, and share simple tips so you stay up and running long after.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-title">
+      <h2>Get in Touch</h2>
+      <p>Need urgent troubleshooting or planning a system upgrade? Send a message and we'll get back to you promptly.</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Direct Contact</h3>
+        <p>Available for remote support sessions and local consultations in the Vaal Triangle and surrounding areas.</p>
+        <p><strong>Email:</strong> hello@yourdomain.com</p>
+        <p><strong>Phone / WhatsApp:</strong> +27 81 722 8312</p>
+        <p><strong>Hours:</strong> Mon – Fri, 08:00 – 17:00</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Thanks for reaching out! Replace this with your form handler or Formspree link.');">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Jane Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email or Phone</label>
+          <input type="text" id="email" placeholder="jane@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">How can we help?</label>
+          <textarea id="message" rows="4" placeholder="Briefly describe your tech issue or project..." required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 ApexTech Support & Consulting. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
